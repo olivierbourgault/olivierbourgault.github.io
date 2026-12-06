@@ -52,29 +52,53 @@
       --tc-heading: #121316;
       --tc-muted: #52525B;
       --tc-border: #161616;
-      --tc-border-subtle: rgba(22, 22, 22, 0.16);
+      --tc-border-subtle: rgba(22, 22, 22, 0.14);
       --tc-shadow: #FF6600;
       --tc-orange: #FF6600;
       --tc-sky: #0284C7;
+      --tc-emerald: #16A34A;
+      --tc-amber: #CA8A04;
+      --tc-coral: #DC2626;
       --tc-code-bg: #EAE5DA;
-      --tc-header-bg: rgba(244, 241, 234, 0.92);
+      --tc-header-bg: rgba(244, 241, 234, 0.88);
+      --tc-deck-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 241, 234, 0.97) 100%);
+      --tc-deck-border: rgba(255, 102, 0, 0.38);
+      --tc-deck-shadow: 0 22px 56px rgba(18, 19, 22, 0.14);
+      --tc-glass: rgba(255, 255, 255, 0.82);
+      --tc-orange-soft: rgba(255, 102, 0, 0.12);
+      --tc-sky-soft: rgba(2, 132, 199, 0.12);
+      --tc-emerald-soft: rgba(22, 163, 74, 0.12);
+      --tc-amber-soft: rgba(202, 138, 4, 0.12);
+      --tc-coral-soft: rgba(220, 38, 38, 0.12);
     }
 
     html.dark {
       color-scheme: dark;
-      --tc-bg: #121316;
-      --tc-surface: #181A1F;
-      --tc-elevated: #20232A;
+      --tc-bg: #0B0D13;
+      --tc-surface: rgba(20, 23, 32, 0.84);
+      --tc-elevated: rgba(29, 33, 45, 0.9);
       --tc-text: #F5F5F7;
       --tc-heading: #FFFFFF;
       --tc-muted: #9CA3AF;
-      --tc-border: #2D313B;
+      --tc-border: rgba(255, 255, 255, 0.14);
       --tc-border-subtle: rgba(255, 255, 255, 0.1);
       --tc-shadow: #000000;
       --tc-orange: #FF6600;
       --tc-sky: #38BDF8;
-      --tc-code-bg: rgba(0, 0, 0, 0.42);
-      --tc-header-bg: rgba(18, 19, 22, 0.92);
+      --tc-emerald: #22C55E;
+      --tc-amber: #FACC15;
+      --tc-coral: #F87171;
+      --tc-code-bg: rgba(0, 0, 0, 0.45);
+      --tc-header-bg: rgba(11, 13, 19, 0.88);
+      --tc-deck-bg: linear-gradient(160deg, rgba(16, 19, 28, 0.95) 0%, rgba(11, 13, 19, 0.98) 100%);
+      --tc-deck-border: rgba(255, 102, 0, 0.34);
+      --tc-deck-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      --tc-glass: rgba(20, 23, 32, 0.78);
+      --tc-orange-soft: rgba(255, 102, 0, 0.16);
+      --tc-sky-soft: rgba(56, 189, 248, 0.15);
+      --tc-emerald-soft: rgba(34, 197, 94, 0.15);
+      --tc-amber-soft: rgba(250, 204, 21, 0.15);
+      --tc-coral-soft: rgba(248, 113, 113, 0.15);
     }
 
     * {
@@ -157,48 +181,166 @@
       transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* En-tête et pied de page Tech Canvas */
+    /* En-tête & Dock de contrôle flottant V2 */
     .tc-bar {
       background: var(--tc-header-bg);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border-color: var(--tc-border);
     }
 
-    /* Cartes et panneaux Néo-Brutalistes Tech Canvas */
+    .controls-dock {
+      background: var(--tc-header-bg);
+      border: 1px solid var(--tc-deck-border);
+      border-radius: 16px;
+      padding: 0.35rem 0.75rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Cartes Néo-Brutalistes & Glassmorphiques V2 */
     .neo-panel {
       background-color: var(--tc-surface);
-      border: 2px solid var(--tc-border);
-      box-shadow: 6px 6px 0 var(--tc-shadow);
-      border-radius: 18px;
+      background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.01));
+      border: 1.5px solid var(--tc-border);
+      box-shadow: 5px 5px 0 var(--tc-shadow);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
       transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .neo-card {
       background-color: var(--tc-surface);
-      border: 2px solid var(--tc-border);
-      box-shadow: 5px 5px 0 var(--tc-shadow);
-      border-radius: 16px;
+      background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.015));
+      border: 1.5px solid var(--tc-border);
+      box-shadow: 4px 4px 0 var(--tc-shadow);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
     }
 
     .neo-card:hover {
       transform: translate(-2px, -2px);
       border-color: #FF6600;
-      box-shadow: 7px 7px 0 #FF6600;
+      box-shadow: 6px 6px 0 #FF6600;
     }
 
     .tc-pill {
       background-color: var(--tc-elevated);
-      border: 1.5px solid var(--tc-border);
+      border: 1px solid var(--tc-border);
       border-radius: 12px;
     }
 
-    /* Conteneur de diapositives et transitions 3D fluides */
-    .slide-container {
-      position: relative;
+    /* Composants V2 inspirés de la présentation 420-T82-OQ (Glassmorphism + Badges + Flow) */
+    .card {
+      background: var(--tc-glass);
+      background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--tc-border);
+      border-radius: 15px;
+      padding: clamp(12px, 1.3vw, 18px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.55);
+    }
+    .card-orange { border-color: rgba(255, 102, 0, 0.45); background: linear-gradient(155deg, var(--tc-orange-soft), var(--tc-glass)); }
+    .card-ice { border-color: rgba(56, 189, 248, 0.42); background: linear-gradient(155deg, var(--tc-sky-soft), var(--tc-glass)); }
+    .card-amber { border-color: rgba(250, 204, 21, 0.42); background: linear-gradient(155deg, var(--tc-amber-soft), var(--tc-glass)); }
+    .card-emerald { border-color: rgba(34, 197, 94, 0.42); background: linear-gradient(155deg, var(--tc-emerald-soft), var(--tc-glass)); }
+    .card-coral { border-color: rgba(248, 113, 113, 0.42); background: linear-gradient(155deg, var(--tc-coral-soft), var(--tc-glass)); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .badge-orange { background: var(--tc-orange-soft); color: var(--tc-orange); border: 1px solid rgba(255, 102, 0, 0.45); }
+    .badge-ice { background: var(--tc-sky-soft); color: var(--tc-sky); border: 1px solid rgba(56, 189, 248, 0.42); }
+    .badge-amber { background: var(--tc-amber-soft); color: var(--tc-amber); border: 1px solid rgba(250, 204, 21, 0.45); }
+    .badge-emerald { background: var(--tc-emerald-soft); color: var(--tc-emerald); border: 1px solid rgba(34, 197, 94, 0.45); }
+    .badge-coral { background: var(--tc-coral-soft); color: var(--tc-coral); border: 1px solid rgba(248, 113, 113, 0.45); }
+
+    .time-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tc-orange);
+      background: var(--tc-orange-soft);
+      border: 1px solid rgba(255, 102, 0, 0.42);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hero-quote {
+      background: linear-gradient(120deg, var(--tc-orange-soft), var(--tc-sky-soft));
+      border-left: 4px solid var(--tc-orange);
+      border-radius: 0 14px 14px 0;
+      padding: 0.85rem 1.15rem;
+      font-weight: 600;
+      color: var(--tc-heading);
+    }
+
+    .rq-box {
+      background: var(--tc-glass);
+      border: 2px solid rgba(56, 189, 248, 0.42);
+      border-radius: 16px;
+      padding: clamp(16px, 2vw, 28px);
+      font-size: clamp(16px, 1.6vw, 24px);
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--tc-heading);
+      text-align: center;
+    }
+    .hl-amber { background: var(--tc-orange-soft); color: var(--tc-orange); padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(255, 102, 0, 0.42); }
+    .hl-ice { background: var(--tc-sky-soft); color: var(--tc-sky); padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.42); }
+    .hl-coral { background: var(--tc-coral-soft); color: var(--tc-coral); padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(248, 113, 113, 0.42); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.3vw, 18px); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.3vw, 16px); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); }
+    .flow-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 10px; }
+    .flow-4 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; gap: 8px; }
+    .flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--tc-orange); font-size: 22px; font-weight: 800; }
+
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 6px; padding: 0; margin: 0; }
+    ul.clean li { position: relative; padding-left: 16px; }
+    ul.clean li::before { content: "▸"; position: absolute; left: 0; color: var(--tc-orange); font-weight: 700; }
+
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.cmp th, table.cmp td { border: 1px solid var(--tc-border); padding: 8px 12px; text-align: left; vertical-align: top; }
+    table.cmp th { background: var(--tc-orange-soft); color: var(--tc-heading); font-weight: 700; }
+    table.cmp td { background: var(--tc-glass); color: var(--tc-text); }
+
+    details.qa { background: var(--tc-glass); border: 1px solid var(--tc-border); border-radius: 12px; padding: 9px 14px; }
+    details.qa[open] { border-color: rgba(255, 102, 0, 0.45); background: var(--tc-elevated); }
+    details.qa summary { cursor: pointer; font-weight: 700; color: var(--tc-heading); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    details.qa summary::after { content: "+"; color: var(--tc-orange); font-size: 18px; font-weight: 800; }
+    details.qa[open] summary::after { content: "−"; }
+    details.qa .qa-ans { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--tc-border-subtle); font-size: 13px; color: var(--tc-text); }
+
+    /* Scène 16:9 centrée V2 + transitions 3D fluides */
+    .stage {
+      flex: 1;
+      min-height: 0;
       width: 100%;
-      perspective: 1600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .deck {
+      position: relative;
+      width: min(100%, calc((100dvh - 134px) * 16 / 9));
+      max-height: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--tc-deck-bg);
+      border: 1.5px solid var(--tc-deck-border);
+      border-radius: 20px;
+      box-shadow: var(--tc-deck-shadow), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
       overflow: hidden;
+      perspective: 1600px;
     }
 
     .slide {
@@ -207,12 +349,15 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate3d(60px, 0, -80px) rotateY(-4deg) scale(0.96);
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1.25rem;
-      padding: 1rem 2rem;
+      transform: translate3d(56px, 0, -70px) rotateY(-3.5deg) scale(0.97);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: clamp(14px, 1.8vw, 24px) clamp(18px, 2.2vw, 30px);
+      overflow-y: auto;
+      z-index: 1;
     }
 
     .slide.active {
@@ -227,7 +372,105 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate3d(-60px, 0, -80px) rotateY(4deg) scale(0.96);
+      transform: translate3d(-56px, 0, -70px) rotateY(3.5deg) scale(0.97);
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--tc-border-subtle);
+      padding-bottom: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide-split {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.15rem;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--tc-muted);
+      border-top: 1px solid var(--tc-border-subtle);
+      padding-top: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1023px), (max-height: 660px) {
+      .stage {
+        padding: 0.35rem 0.5rem;
+      }
+      .deck {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        border-radius: 14px;
+      }
+      .slide {
+        justify-content: flex-start;
+        padding: 0.85rem 1rem;
+      }
+      .slide-body {
+        flex: 0 0 auto;
+        min-height: auto;
+        justify-content: flex-start;
+      }
+      .slide-split {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        gap: 0.85rem;
+      }
+      .slide-header,
+      .slide-footer {
+        flex-wrap: wrap;
+        gap: 0.4rem 0.75rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .flow-row,
+      .flow-4 {
+        grid-template-columns: 1fr;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+        padding: 2px 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      table.cmp {
+        display: block;
+        overflow-x: auto;
+      }
     }
 
     /* Animations d'entrée échelonnées */
@@ -337,7 +580,7 @@
       flex: none;
       width: 32px;
       height: 32px;
-      border-radius: 0.55rem;
+      border-radius: 9px;
       background: var(--tc-elevated);
       border-color: var(--tc-border);
     }
@@ -350,6 +593,10 @@
       background: #FF6600;
       color: #121316;
       border-color: #121316;
+    }
+    nav.hud [aria-pressed="true"] i,
+    nav.hud [aria-expanded="true"] i {
+      color: #121316 !important;
     }
     nav.hud svg {
       width: 17px;
@@ -434,27 +681,48 @@
       outline: 2px solid #FF6600;
       outline-offset: 1px;
     }
-    @media (max-width: 760px) {
+    @media (max-width: 1023px) {
       #app-footer {
+        padding: 0 0.5rem 0.45rem;
+      }
+      .controls-dock {
+        border-radius: 16px;
+        padding: 0.45rem 0.65rem;
         flex-wrap: wrap;
-        gap: 0.35rem;
+        gap: 0.4rem 0.75rem;
       }
       nav.hud {
         flex-wrap: wrap;
         order: -1;
         flex: 1 0 100%;
+        justify-content: space-between;
+        gap: 0.3rem;
       }
       .hud-chapters {
         order: -1;
         flex: 1 0 100%;
         max-width: none;
+        padding-bottom: 2px;
       }
       nav.hud .hud-tools {
         margin-left: auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
       }
       nav.hud [data-a] {
         width: 28px;
         height: 28px;
+      }
+      nav.hud svg {
+        width: 15px;
+        height: 15px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      nav.hud [data-a] {
+        width: 24px;
+        height: 24px;
       }
     }
 
@@ -771,18 +1039,34 @@
     .pv-notes ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
     .pv-notes li { margin-bottom: 0.45rem; }
 
+    @media (max-width: 900px) {
+      .pv {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+        height: auto;
+        min-height: 100dvh;
+      }
+    }
+
     /* Impression / PDF : une diapo par page */
     @media print {
-      @page { size: landscape; margin: 0; }
+      @page { size: landscape; margin: 0.4cm; }
       html, body { overflow: visible !important; height: auto !important; background: var(--tc-bg) !important; }
       #tech-bg-canvas, .ambient-glow-1, .ambient-glow-2, .progress, #laser-dot,
       #app-header, #app-footer, .overlay, .notes-pop, .tip, .toast, .blackout {
         display: none !important;
       }
-      #app-main {
+      .stage, #app-main {
         position: static !important;
-        overflow: visible !important;
+        display: block !important;
+        width: 100% !important;
         height: auto !important;
+        aspect-ratio: auto !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: none !important;
+        overflow: visible !important;
       }
       .slide {
         position: relative !important;
@@ -791,15 +1075,22 @@
         visibility: visible !important;
         pointer-events: auto !important;
         transform: none !important;
-        min-height: 100vh;
+        min-height: 19cm;
         page-break-after: always;
         break-after: page;
+        border-radius: 14px;
+        border: 1px solid var(--tc-deck-border);
+        background: var(--tc-bg) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        margin-bottom: 10px;
         padding: 20px !important;
       }
+      details.qa { display: block; }
     }
   </style>
 </head>
-<body class="h-screen w-screen flex flex-col justify-between relative">
+<body class="h-[100dvh] w-screen flex flex-col justify-between relative overflow-hidden">
 
   <!-- Barre de progression supérieure -->
   <div class="progress" aria-hidden="true"><div class="progress-fill" id="top-progress-fill"></div></div>
@@ -815,15 +1106,15 @@
   <div class="ambient-glow-2" id="glow2" aria-hidden="true"></div>
 
   <!-- ================= EN-TÊTE FIXE TECH CANVAS ================= -->
-  <header id="app-header" class="tc-bar relative z-20 px-4 xl:px-8 py-2.5 border-b-2 flex items-center justify-between gap-3 shrink-0">
+  <header id="app-header" class="tc-bar relative z-20 px-3 sm:px-4 xl:px-8 py-2 border-b flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 sm:gap-3 shrink-0">
     <!-- Gauche : Monogramme OB Tech + Identité & Titre -->
-    <div class="flex items-center gap-3 min-w-0">
+    <div class="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0 overflow-hidden">
       <button
         type="button"
         onclick="goToSlide(0)"
         title="Retour à la Diapositive 1"
         aria-label="Retour à la Diapositive 1"
-        class="w-10 h-10 xl:w-11 xl:h-11 rounded-xl border-2 border-[#FF6600] p-1.5 flex items-center justify-center shrink-0 transition-transform hover:-translate-y-0.5 cursor-pointer"
+        class="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-xl border-2 border-[#FF6600] p-1.5 flex items-center justify-center shrink-0 transition-transform hover:-translate-y-0.5 cursor-pointer"
         style="background: var(--tc-surface); box-shadow: 3px 3px 0 var(--tc-shadow);"
       >
         <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
@@ -833,12 +1124,12 @@
         </svg>
       </button>
 
-      <div class="min-w-0">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-[11px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#FF6600]/15 text-[#FF6600] border border-[#FF6600]/50 font-bold whitespace-nowrap">
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="hidden sm:inline-block text-[11px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#FF6600]/15 text-[#FF6600] border border-[#FF6600]/50 font-bold whitespace-nowrap shrink-0">
             {{PRESENTATION_BADGE}}
           </span>
-          <span class="text-xs xl:text-sm font-bold tracking-tight whitespace-nowrap" style="color: var(--tc-heading);">{{PRESENTER_NAME}}</span>
+          <span class="text-xs xl:text-sm font-bold tracking-tight truncate" style="color: var(--tc-heading);">{{PRESENTER_NAME}}</span>
           <span class="text-xs hidden xl:inline truncate" style="color: var(--tc-muted);">| {{PRESENTER_ROLE}}</span>
         </div>
         <h1 class="text-xs md:text-sm xl:text-base font-extrabold tracking-tight mt-0.5 truncate" style="color: var(--tc-heading);">
@@ -848,14 +1139,14 @@
     </div>
 
     <!-- Centre : Barre de Navigation Directe par Diapositive (dupliquer un bouton par <section class="slide">) -->
-    <nav class="hidden lg:flex items-center gap-1.5 tc-pill p-1 shrink-0" id="top-nav" aria-label="Navigation directe des diapositives">
+    <nav class="hidden lg:flex lg:justify-self-center items-center gap-1.5 tc-pill p-1 shrink-0" id="top-nav" aria-label="Navigation directe des diapositives">
       <button type="button" onclick="goToSlide(0)" class="slide-nav-btn px-3 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap" data-index="0">
-        <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-mono bg-black/25">1</span> Design System
+        <span class="w-4 h-4 rounded-md flex items-center justify-center text-[10px] font-mono bg-black/25">1</span> Design System
       </button>
     </nav>
 
     <!-- Droite : Outils de l'Orateur -->
-    <div class="flex items-center gap-1.5 shrink-0">
+    <div class="flex items-center gap-1.5 shrink-0 lg:justify-self-end">
       <!-- Chronomètre -->
       <div class="flex items-center gap-1.5 tc-pill px-2.5 py-1" title="Chronomètre de présentation">
         <i class="fa-regular fa-clock text-[#FF6600] text-xs" aria-hidden="true"></i>
@@ -875,257 +1166,275 @@
       </button>
 
       <!-- Pointeur Laser -->
-      <button type="button" onclick="toggleLaser()" id="laser-btn" class="tc-pill p-1.5 hover:border-[#FF6600] text-xs transition-all" style="color: var(--tc-text);" title="Pointeur laser (Touche L)" aria-label="Activer le pointeur laser">
+      <button type="button" onclick="toggleLaser()" id="laser-btn" class="hidden sm:inline-flex tc-pill p-1.5 hover:border-[#FF6600] text-xs transition-all" style="color: var(--tc-text);" title="Pointeur laser (Touche L)" aria-label="Activer le pointeur laser">
         <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
       </button>
 
       <!-- Plein Écran -->
-      <button type="button" onclick="toggleFullscreen()" class="px-2.5 py-1.5 rounded-xl bg-[#FF6600] hover:bg-[#FF8533] text-[#121316] font-bold text-xs transition-all border-2 border-[#121316]" style="box-shadow: 2px 2px 0 var(--tc-shadow);" title="Plein Écran (Touche F)" aria-label="Plein écran">
+      <button type="button" onclick="toggleFullscreen()" class="px-2.5 py-1.5 rounded-xl bg-[#FF6600] hover:bg-[#FF8533] text-[#121316] font-bold text-xs transition-all border border-[#121316]" title="Plein Écran (Touche F)" aria-label="Plein écran">
         <i class="fa-solid fa-expand" id="fs-icon" aria-hidden="true"></i>
       </button>
     </div>
   </header>
 
-  <!-- ================= CONTENEUR PRINCIPAL DES DIAPOSITIVES ================= -->
-  <main id="app-main" class="slide-container flex-1 min-h-0 z-10">
+  <!-- ================= CONTENEUR PRINCIPAL DES DIAPOSITIVES (SCÈNE 16:9 V2) ================= -->
+  <div class="stage">
+  <main id="app-main" class="deck" aria-live="polite">
 
     <!-- ================================================================= -->
-    <!-- DIAPOSITIVE 1 : RÉFÉRENCE DESIGN SYSTEM — TECH CANVAS             -->
+    <!-- DIAPOSITIVE 1 : RÉFÉRENCE DESIGN SYSTEM — TECH CANVAS (V2)        -->
     <!-- (À conserver comme guide ou à dupliquer/adapter pour vos slides)  -->
     <!-- ================================================================= -->
-    <section class="slide active" id="slide-0" data-chapitre="Design System" data-short-title="Design System" data-timing="~1 min 15 s">
+    <section class="slide active custom-scroll" id="slide-0" data-chapitre="Design System" data-short-title="Design System" data-timing="~1 min 15 s">
 
-      <!-- 1. VOLET VISUEL (GAUCHE - 7 COLONNES) : Couleurs, Polices & Composants -->
-      <div class="zone-main col-span-12 lg:col-span-7 flex flex-col justify-between gap-3.5 h-full min-h-0 overflow-hidden p-2">
-
-        <!-- En-tête de la diapositive -->
-        <div class="stagger-1">
-          <div class="inline-flex items-center gap-2.5 text-[#FF6600] text-xs font-mono uppercase tracking-widest mb-1.5 font-bold">
-            <span class="relative flex h-2.5 w-2.5 shrink-0">
+      <!-- En-tête structuré V2 -->
+      <header class="slide-header stagger-1">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[#FF6600] font-mono uppercase tracking-widest font-bold" style="font-size: clamp(11.5px, 0.95vw, 15px);">
+            <span class="relative flex h-2 w-2 shrink-0">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6600] opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FF6600]"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#FF6600]"></span>
             </span>
-            Diapositive 01 • Référence Design System — Tech Canvas
+            Diapositive 01 • Référence Design System — Tech Canvas V2
           </div>
-          <h2 class="text-2xl xl:text-4xl font-extrabold tracking-tight leading-tight" style="color: var(--tc-heading);">
+          <h2 class="font-extrabold tracking-tight leading-tight mt-0.5" style="color: var(--tc-heading); font-size: clamp(23px, 2.5vw, 42px);">
             Identité visuelle &amp; règles du <span class="text-[#FF6600]">template Tech Canvas</span>
           </h2>
         </div>
+        <span class="time-pill" style="font-size: clamp(11.5px, 0.85vw, 14px);">Diapo 1 • ~1 min 15 s</span>
+      </header>
 
-        <!-- Bloc 1 : Palette officielle Tech Canvas (4 Swatches) -->
-        <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 stagger-2">
-          <div class="neo-card p-3.5 border-l-4" style="border-left-color: #FF6600;">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-mono font-bold" style="color: var(--tc-muted);">ACCENT 01</span>
-              <span class="w-4 h-4 rounded-md border border-black/30" style="background: #FF6600;"></span>
-            </div>
-            <div class="text-base xl:text-lg font-black font-mono text-[#FF6600]">#FF6600</div>
-            <p class="text-[11px] font-semibold mt-1" style="color: var(--tc-text);">Orange Signal • CTA &amp; ombres clair</p>
-          </div>
+      <!-- Corps de la diapositive (Grille 12 cols compatible Focus Visuel D) -->
+      <div class="slide-body">
+        <div class="slide-split">
 
-          <div class="neo-card p-3.5 border-l-4" style="border-left-color: #38BDF8;">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-mono font-bold" style="color: var(--tc-muted);">ACCENT 02</span>
-              <span class="w-4 h-4 rounded-md border border-black/30" style="background: #38BDF8;"></span>
-            </div>
-            <div class="text-base xl:text-lg font-black font-mono" style="color: var(--tc-sky);">#38BDF8</div>
-            <p class="text-[11px] font-semibold mt-1" style="color: var(--tc-text);">Bleu Circuit • Liens, &lt;dfn&gt; &amp; code</p>
-          </div>
+          <!-- 1. VOLET VISUEL (GAUCHE - 7 COLONNES) : Couleurs, Polices & Composants -->
+          <div class="zone-main col-span-12 lg:col-span-7 flex flex-col justify-between gap-3.5 xl:gap-5 lg:h-full lg:min-h-0 lg:overflow-y-auto custom-scroll pr-0.5">
 
-          <div class="neo-card p-3.5 border-l-4" style="border-left-color: #121316;">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-mono font-bold" style="color: var(--tc-muted);">SOMBRE</span>
-              <span class="w-4 h-4 rounded-md border border-white/25" style="background: #121316;"></span>
-            </div>
-            <div class="text-base xl:text-lg font-black font-mono" style="color: var(--tc-heading);">#121316</div>
-            <p class="text-[11px] font-semibold mt-1" style="color: var(--tc-text);">Carbone • Surface #181A1F</p>
-          </div>
+            <!-- Bloc 1 : Palette officielle Tech Canvas (4 Swatches) -->
+            <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 stagger-2">
+              <div class="neo-card p-3.5 xl:p-4 border-l-4 flex flex-col justify-between" style="border-left-color: #FF6600;">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono font-bold" style="color: var(--tc-muted); font-size: clamp(11px, 0.88vw, 14.5px);">ACCENT 01</span>
+                  <span class="w-4 h-4 rounded border border-black/30" style="background: #FF6600;"></span>
+                </div>
+                <div class="font-black font-mono text-[#FF6600]" style="font-size: clamp(18px, 1.7vw, 28px);">#FF6600</div>
+                <p class="font-semibold mt-1 leading-snug" style="color: var(--tc-text); font-size: clamp(12.5px, 1.05vw, 17px);">Orange Signal • CTA &amp; ombres clair</p>
+              </div>
 
-          <div class="neo-card p-3.5 border-l-4" style="border-left-color: #F4F1EA;">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-mono font-bold" style="color: var(--tc-muted);">CLAIR</span>
-              <span class="w-4 h-4 rounded-md border border-black/30" style="background: #F4F1EA;"></span>
-            </div>
-            <div class="text-base xl:text-lg font-black font-mono" style="color: var(--tc-heading);">#F4F1EA</div>
-            <p class="text-[11px] font-semibold mt-1" style="color: var(--tc-text);">Ivoire • Surface #FFFFFF</p>
-          </div>
-        </div>
+              <div class="neo-card p-3.5 xl:p-4 border-l-4 flex flex-col justify-between" style="border-left-color: #38BDF8;">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono font-bold" style="color: var(--tc-muted); font-size: clamp(11px, 0.88vw, 14.5px);">ACCENT 02</span>
+                  <span class="w-4 h-4 rounded border border-black/30" style="background: #38BDF8;"></span>
+                </div>
+                <div class="font-black font-mono" style="color: var(--tc-sky); font-size: clamp(18px, 1.7vw, 28px);">#38BDF8</div>
+                <p class="font-semibold mt-1 leading-snug" style="color: var(--tc-text); font-size: clamp(12.5px, 1.05vw, 17px);">Bleu Circuit • Liens, &lt;dfn&gt; &amp; code</p>
+              </div>
 
-        <!-- Bloc 2 : Typographie & Signature Néo-Brutaliste -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 stagger-3">
-          <div class="neo-panel p-4">
-            <div class="flex items-center gap-2 text-[#FF6600] font-bold text-sm mb-2.5">
-              <span class="w-7 h-7 rounded-lg bg-[#FF6600]/15 flex items-center justify-center"><i class="fa-solid fa-font" aria-hidden="true"></i></span>
-              Typographie officielle (Pack Ingénierie &amp; IA)
-            </div>
-            <ul class="space-y-1.5 text-xs" style="color: var(--tc-text);">
-              <li class="flex items-center justify-between gap-2">
-                <span><strong class="font-display">Chakra Petch</strong> (500–700)</span>
-                <code class="font-mono text-[10px] px-1.5 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky);">Titres h1–h4</code>
-              </li>
-              <li class="flex items-center justify-between gap-2">
-                <span><strong class="font-nav tracking-wide uppercase">Oswald</strong> (500–700)</span>
-                <code class="font-mono text-[10px] px-1.5 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky);">Signature &amp; Nav</code>
-              </li>
-              <li class="flex items-center justify-between gap-2">
-                <span><strong>DM Sans</strong> (400–700)</span>
-                <code class="font-mono text-[10px] px-1.5 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky);">Corps &amp; listes</code>
-              </li>
-              <li class="flex items-center justify-between gap-2">
-                <span><strong class="font-mono">IBM Plex Mono</strong> (400–700)</span>
-                <code class="font-mono text-[10px] px-1.5 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky);">KPIs, code &amp; HUD</code>
-              </li>
-            </ul>
-          </div>
+              <div class="neo-card p-3.5 xl:p-4 border-l-4 flex flex-col justify-between" style="border-left-color: #121316;">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono font-bold" style="color: var(--tc-muted); font-size: clamp(11px, 0.88vw, 14.5px);">SOMBRE</span>
+                  <span class="w-4 h-4 rounded border border-white/25" style="background: #0B0D13;"></span>
+                </div>
+                <div class="font-black font-mono" style="color: var(--tc-heading); font-size: clamp(18px, 1.7vw, 28px);">#0B0D13</div>
+                <p class="font-semibold mt-1 leading-snug" style="color: var(--tc-text); font-size: clamp(12.5px, 1.05vw, 17px);">Carbone • Scène 16:9 &amp; verre</p>
+              </div>
 
-          <div class="neo-panel p-4" style="border-color: #FF6600;">
-            <div class="flex items-center gap-2 text-[#FF6600] font-bold text-sm mb-2.5">
-              <span class="w-7 h-7 rounded-lg bg-[#FF6600]/15 flex items-center justify-center"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
-              Composants &amp; Motifs Tech Canvas
-            </div>
-            <ul class="space-y-1.5 text-xs" style="color: var(--tc-text);">
-              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-[#FF6600] mt-0.5" aria-hidden="true"></i><span><strong>Néo-Brutalisme :</strong> bordure <code>2px</code>, rayon <code>16–18px</code>, ombre dure <code>5–6px</code>.</span></li>
-              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-[#38BDF8] mt-0.5" aria-hidden="true"></i><span><strong>Canvas 48×48 px :</strong> quadrillage réactif au curseur + particules.</span></li>
-              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-[#FF6600] mt-0.5" aria-hidden="true"></i><span><strong>OB Tech :</strong> monogramme hexagonal SVG + laser orange (<code>L</code>).</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Bloc 3 : Bandeau récapitulatif inférieur -->
-        <div class="neo-panel p-3.5 stagger-4 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-[#FF6600]/15 border border-[#FF6600]/50 flex items-center justify-center text-[#FF6600] shrink-0">
-              <i class="fa-solid fa-wand-magic-sparkles text-lg" aria-hidden="true"></i>
-            </div>
-            <div>
-              <div class="text-xs font-mono uppercase text-[#FF6600] font-bold">Mode d'emploi du gabarit</div>
-              <div class="text-xs" style="color: var(--tc-muted);">
-                Dupliquer <code class="font-mono text-[11px]" style="color: var(--tc-sky);">&lt;section class="slide"&gt;</code> + renseigner <dfn tabindex="0" data-term="Tech Canvas" data-def="Direction artistique combinant fond carbone (#121316) ou ivoire (#F4F1EA), quadrillage réactif 48 px, cartes néo-brutalistes et accents #FF6600 / #38BDF8.">Tech Canvas</dfn> &amp; <code>SPEAKER_NOTES</code>.
+              <div class="neo-card p-3.5 xl:p-4 border-l-4 flex flex-col justify-between" style="border-left-color: #F4F1EA;">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono font-bold" style="color: var(--tc-muted); font-size: clamp(11px, 0.88vw, 14.5px);">CLAIR</span>
+                  <span class="w-4 h-4 rounded border border-black/30" style="background: #F4F1EA;"></span>
+                </div>
+                <div class="font-black font-mono" style="color: var(--tc-heading); font-size: clamp(18px, 1.7vw, 28px);">#F4F1EA</div>
+                <p class="font-semibold mt-1 leading-snug" style="color: var(--tc-text); font-size: clamp(12.5px, 1.05vw, 17px);">Ivoire • Surface #FFFFFF</p>
               </div>
             </div>
-          </div>
-          <span class="px-3 py-1.5 rounded-full border border-[#38BDF8]/60 bg-[#38BDF8]/10 text-xs font-mono font-bold shrink-0" style="color: var(--tc-sky);">
-            V6 • Référence
-          </span>
-        </div>
 
+            <!-- Bloc 2 : Typographie & Signature Néo-Brutaliste / Glass -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 lg:flex-1 stagger-3">
+              <div class="neo-panel p-4 xl:p-5 flex flex-col justify-between">
+                <div class="flex items-center gap-2.5 text-[#FF6600] font-bold mb-3" style="font-size: clamp(14.5px, 1.25vw, 20px);">
+                  <span class="w-7 h-7 rounded-lg bg-[#FF6600]/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-font" aria-hidden="true"></i></span>
+                  Typographie officielle (Pack Ingénierie &amp; IA)
+                </div>
+                <ul class="space-y-2.5 xl:space-y-3.5 my-auto" style="color: var(--tc-text); font-size: clamp(13.5px, 1.15vw, 19px);">
+                  <li class="flex items-center justify-between gap-2">
+                    <span><strong class="font-display">Chakra Petch</strong> (500–700)</span>
+                    <code class="font-mono px-2 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky); font-size: clamp(11px, 0.88vw, 14.5px);">Titres h1–h4</code>
+                  </li>
+                  <li class="flex items-center justify-between gap-2">
+                    <span><strong class="font-nav tracking-wide uppercase">Oswald</strong> (500–700)</span>
+                    <code class="font-mono px-2 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky); font-size: clamp(11px, 0.88vw, 14.5px);">Signature &amp; Nav</code>
+                  </li>
+                  <li class="flex items-center justify-between gap-2">
+                    <span><strong>DM Sans</strong> (400–700)</span>
+                    <code class="font-mono px-2 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky); font-size: clamp(11px, 0.88vw, 14.5px);">Corps &amp; listes</code>
+                  </li>
+                  <li class="flex items-center justify-between gap-2">
+                    <span><strong class="font-mono">IBM Plex Mono</strong> (400–700)</span>
+                    <code class="font-mono px-2 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky); font-size: clamp(11px, 0.88vw, 14.5px);">KPIs, code &amp; HUD</code>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="neo-panel p-4 xl:p-5 flex flex-col justify-between" style="border-color: rgba(255, 102, 0, 0.5);">
+                <div class="flex items-center gap-2.5 text-[#FF6600] font-bold mb-3" style="font-size: clamp(14.5px, 1.25vw, 20px);">
+                  <span class="w-7 h-7 rounded-lg bg-[#FF6600]/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
+                  Composants &amp; Motifs V2
+                </div>
+                <ul class="space-y-2.5 xl:space-y-3.5 my-auto leading-relaxed" style="color: var(--tc-text); font-size: clamp(13.5px, 1.15vw, 19px);">
+                  <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#FF6600] mt-1 shrink-0" aria-hidden="true"></i><span><strong>Scène 16:9 + Verre :</strong> <code>.deck</code> centré, <code>.card-*</code>, <code>.flow-row</code>, <code>details.qa</code>.</span></li>
+                  <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#38BDF8] mt-1 shrink-0" aria-hidden="true"></i><span><strong>Canvas 48×48 px :</strong> quadrillage animé + particules flottantes.</span></li>
+                  <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#FF6600] mt-1 shrink-0" aria-hidden="true"></i><span><strong>OB Tech :</strong> monogramme hexagonal SVG + laser orange (<code>L</code>).</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Bloc 3 : Bandeau récapitulatif inférieur -->
+            <div class="hero-quote stagger-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4 p-4 xl:p-5">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 xl:w-12 xl:h-12 rounded-xl bg-[#FF6600]/15 border border-[#FF6600]/50 flex items-center justify-center text-[#FF6600] shrink-0">
+                  <i class="fa-solid fa-wand-magic-sparkles text-base xl:text-xl" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-mono uppercase text-[#FF6600] font-bold" style="font-size: clamp(11.5px, 0.92vw, 15px);">Mode d'emploi du gabarit V2</div>
+                  <div class="font-normal mt-0.5 leading-snug" style="color: var(--tc-text); font-size: clamp(13px, 1.1vw, 18px);">
+                    Dupliquer <code class="font-mono" style="color: var(--tc-sky);">&lt;section class="slide"&gt;</code> + renseigner <dfn tabindex="0" data-term="Tech Canvas" data-def="Direction artistique combinant fond carbone (#0B0D13/#121316) ou ivoire (#F4F1EA), scène 16:9 vitrée, quadrillage réactif 48 px, cartes néo-brutalistes et accents #FF6600 / #38BDF8.">Tech Canvas</dfn> &amp; <code>SPEAKER_NOTES</code>.
+                  </div>
+                </div>
+              </div>
+              <span class="badge badge-ice shrink-0" style="font-size: clamp(11.5px, 0.92vw, 14.5px);">V2 • Référence</span>
+            </div>
+
+          </div>
+
+          <!-- 2. VOLET EXPLICATIF (DROITE - 5 COLONNES) : Règles & Variables CSS -->
+          <aside class="zone-details col-span-12 lg:col-span-5 neo-panel p-5 xl:p-6 flex flex-col justify-between lg:h-full lg:min-h-0 lg:overflow-y-auto custom-scroll stagger-3 border-t-4" style="border-top-color: #FF6600;">
+            <div class="flex flex-col gap-5 xl:gap-7">
+              <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--tc-border-subtle);">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-palette text-[#FF6600]" aria-hidden="true"></i>
+                  <h3 class="font-bold uppercase tracking-wider" style="color: var(--tc-heading); font-size: clamp(14px, 1.2vw, 20px);">Spécifications du Gabarit</h3>
+                </div>
+                <span class="badge badge-orange" style="font-size: clamp(11.5px, 0.9vw, 14.5px);">Portfolio V6</span>
+              </div>
+
+              <!-- Section détaillée 1 -->
+              <div>
+                <h4 class="font-bold text-[#FF6600] flex items-center gap-2 mb-2.5" style="font-size: clamp(14.5px, 1.25vw, 20px);">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF6600]"></span>
+                  Variables CSS &amp; Classes V2 (Sombre / Clair)
+                </h4>
+                <ul class="space-y-3 xl:space-y-4 leading-relaxed pl-4 border-l-2" style="color: var(--tc-text); border-color: var(--tc-border-subtle); font-size: clamp(13.5px, 1.15vw, 19px);">
+                  <li>Utiliser <code class="font-mono px-1.5 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky);">var(--tc-bg)</code>, <code class="font-mono px-1.5 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky);">var(--tc-glass)</code>, <code class="font-mono px-1.5 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky);">var(--tc-heading)</code> pour la bascule <strong>T</strong>.</li>
+                  <li>Classes prêtes : <code>.neo-card</code>, <code>.neo-panel</code>, <code>.card</code> (<code>-orange</code>, <code>-ice</code>, <code>-emerald</code>, <code>-amber</code>, <code>-coral</code>), <code>.badge-*</code>, <code>.flow-row</code>, <code>table.cmp</code>, <code>details.qa</code>.</li>
+                </ul>
+              </div>
+
+              <!-- Section détaillée 2 (masquée automatiquement en mode Express via touche E) -->
+              <div class="detail-extra">
+                <h4 class="font-bold text-[#FF6600] flex items-center gap-2 mb-2.5" style="font-size: clamp(14.5px, 1.25vw, 20px);">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>
+                  Contrôles intégrés &amp; Raccourcis (masqué en Express)
+                </h4>
+                <p class="leading-relaxed pl-4 border-l-2" style="color: var(--tc-text); border-color: var(--tc-border-subtle); font-size: clamp(13.5px, 1.15vw, 19px);">
+                  Barre par chapitres (<code>data-chapitre</code>), saut Express (<code>data-express="non"</code>), annexes (<code>data-annexe</code>), vue présentateur synchronisée (<kbd>P</kbd>), balayage tactile, URL <code>#id</code>, impression PDF et raccourcis <kbd>←</kbd> <kbd>→</kbd> <kbd>PgDn</kbd> <kbd>D</kbd> <kbd>E</kbd> <kbd>O</kbd> <kbd>N</kbd> <kbd>G</kbd> <kbd>Q</kbd> <kbd>L</kbd> <kbd>T</kbd> <kbd>F</kbd> <kbd>B</kbd> <kbd>.</kbd> <kbd>R</kbd> <kbd>?</kbd>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pied du volet explicatif -->
+            <div class="mt-4 pt-3 border-t flex items-center justify-between" style="border-color: var(--tc-border-subtle); color: var(--tc-muted); font-size: clamp(11.5px, 0.92vw, 15px);">
+              <span><i class="fa-solid fa-layer-group text-[#FF6600] mr-1.5" aria-hidden="true"></i> Grille 12 cols : 7 Visuel / 5 Détails</span>
+              <span class="font-mono font-bold text-[#FF6600]">Design System</span>
+            </div>
+          </aside>
+
+        </div>
       </div>
 
-      <!-- 2. VOLET EXPLICATIF (DROITE - 5 COLONNES) : Règles & Variables CSS -->
-      <aside class="zone-details col-span-12 lg:col-span-5 neo-panel p-6 flex flex-col justify-between h-full min-h-0 overflow-y-auto custom-scroll stagger-3 border-t-4" style="border-top-color: #FF6600;">
-        <div>
-          <div class="flex items-center justify-between pb-3 mb-4 border-b" style="border-color: var(--tc-border-subtle);">
-            <div class="flex items-center gap-2">
-              <i class="fa-solid fa-palette text-[#FF6600]" aria-hidden="true"></i>
-              <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--tc-heading);">Spécifications du Gabarit</h3>
-            </div>
-            <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full border border-[#FF6600]/40 text-[#FF6600] bg-[#FF6600]/10">Portfolio V6</span>
-          </div>
-
-          <!-- Section détaillée 1 -->
-          <div class="mb-4">
-            <h4 class="text-sm font-bold text-[#FF6600] flex items-center gap-2 mb-2">
-              <span class="w-2 h-2 rounded-full bg-[#FF6600]"></span>
-              Variables CSS &amp; Thèmes (Sombre / Clair)
-            </h4>
-            <ul class="space-y-1.5 text-xs xl:text-sm leading-relaxed pl-4 border-l-2" style="color: var(--tc-text); border-color: var(--tc-border-subtle);">
-              <li>Utiliser <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky);">var(--tc-bg)</code>, <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky);">var(--tc-surface)</code>, <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky);">var(--tc-heading)</code> et <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background: var(--tc-code-bg); color: var(--tc-sky);">var(--tc-shadow)</code> pour rester compatible avec la bascule <strong>T</strong>.</li>
-              <li>Classes prêtes à l'emploi : <code>.neo-card</code> (KPIs interactifs), <code>.neo-panel</code> (blocs &amp; comparaisons), <code>.tc-pill</code> (badges &amp; boutons).</li>
-            </ul>
-          </div>
-
-          <!-- Section détaillée 2 (masquée automatiquement en mode Express via touche E) -->
-          <div class="detail-extra">
-            <h4 class="text-sm font-bold text-[#FF6600] flex items-center gap-2 mb-2">
-              <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
-              Contrôles intégrés &amp; Raccourcis (masqué en Express)
-            </h4>
-            <p class="text-xs xl:text-sm leading-relaxed pl-4 border-l-2" style="color: var(--tc-text); border-color: var(--tc-border-subtle);">
-              Barre par chapitres (<code>data-chapitre</code>), saut Express (<code>data-express="non"</code>), annexes (<code>data-annexe</code>), vue présentateur synchronisée (<kbd>P</kbd>), balayage tactile, URL <code>#id</code>, impression PDF et raccourcis <kbd>←</kbd> <kbd>→</kbd> <kbd>PgDn</kbd> <kbd>D</kbd> <kbd>E</kbd> <kbd>O</kbd> <kbd>N</kbd> <kbd>G</kbd> <kbd>Q</kbd> <kbd>L</kbd> <kbd>T</kbd> <kbd>F</kbd> <kbd>B</kbd> <kbd>.</kbd> <kbd>R</kbd> <kbd>?</kbd>.
-            </p>
-          </div>
-        </div>
-
-        <!-- Pied du volet explicatif -->
-        <div class="mt-4 pt-3 border-t flex items-center justify-between text-[11px]" style="border-color: var(--tc-border-subtle); color: var(--tc-muted);">
-          <span><i class="fa-solid fa-layer-group text-[#FF6600] mr-1" aria-hidden="true"></i> Grille 12 cols : 7 Visuel / 5 Détails</span>
-          <span class="font-mono font-bold text-[#FF6600]">Design System</span>
-        </div>
-      </aside>
+      <!-- Pied de diapositive structuré V2 -->
+      <footer class="slide-footer">
+        <span>{{PRESENTATION_BADGE}} • {{PRESENTER_NAME}}</span>
+        <span>Tech Canvas V2 • Scène 16:9 adaptative</span>
+      </footer>
 
     </section>
 
   </main>
+  </div>
 
   <!-- Annonces lecteur d'écran -->
   <div class="sr-only" id="sr-live" role="status" aria-live="polite"></div>
 
-  <!-- ================= PIED DE PAGE : PROGRESSION, HUD & CONTRÔLES ================= -->
-  <footer id="app-footer" class="tc-bar relative z-20 px-4 xl:px-8 py-2 border-t-2 flex items-center justify-between gap-3 shrink-0">
-    <!-- Compteur + Barre de progression -->
-    <div class="flex items-center gap-2.5 shrink-0">
-      <span id="slide-counter" class="text-xs font-mono font-bold text-[#FF6600] whitespace-nowrap">01 / 01</span>
-      <div class="w-16 xl:w-28 h-2.5 tc-pill overflow-hidden hidden sm:block">
-        <div id="progress-bar" class="h-full bg-gradient-to-r from-[#FF6600] to-[#38BDF8] transition-all duration-300" style="width: 100%;"></div>
+  <!-- ================= PIED DE PAGE : DOCK FLOTTANT PROGRESSION & HUD ================= -->
+  <footer id="app-footer" class="relative z-20 px-4 xl:px-8 pb-2.5 pt-0.5 flex items-center justify-center shrink-0">
+    <div class="controls-dock w-full max-w-6xl flex items-center justify-between gap-3">
+      <!-- Compteur + Barre de progression -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span id="slide-counter" class="text-xs font-mono font-bold text-[#FF6600] whitespace-nowrap">01 / 01</span>
+        <div class="w-16 xl:w-28 h-2 tc-pill overflow-hidden hidden sm:block">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-[#FF6600] to-[#38BDF8] transition-all duration-300" style="width: 100%;"></div>
+        </div>
       </div>
-    </div>
 
-    <!-- Barre HUD par chapitres & outils (icônes SVG harmonisées) -->
-    <nav class="hud" aria-label="Navigation de la présentation">
-      <button type="button" data-a="prev" title="Diapo précédente (←)" aria-label="Diapo précédente (←)">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <div class="hud-chapters" role="group" aria-label="Diapositives par thème"></div>
-      <span class="count" title="Parcours complet">1 / 1</span>
-      <button type="button" data-a="next" title="Diapo suivante (→)" aria-label="Diapo suivante (→)">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-      <div class="hud-tools">
-        <button type="button" data-a="plan" title="Plan des diapositives et annexes (O)" aria-label="Plan des diapositives et annexes (O)">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <!-- Barre HUD par chapitres & outils (icônes FontAwesome colorées) -->
+      <nav class="hud" aria-label="Navigation de la présentation">
+        <button type="button" data-a="prev" title="Diapo précédente (←)" aria-label="Diapo précédente (←)">
+          <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
         </button>
-        <button type="button" data-a="notes" title="Notes de présentation (N)" aria-label="Notes de présentation (N)" aria-expanded="false" aria-controls="notes-pop">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>
+        <div class="hud-chapters" role="group" aria-label="Diapositives par thème"></div>
+        <span class="count" title="Parcours complet">1 / 1</span>
+        <button type="button" data-a="next" title="Diapo suivante (→)" aria-label="Diapo suivante (→)">
+          <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
         </button>
-        <button type="button" data-a="express" title="Parcours express (E)" aria-label="Parcours express (E)" aria-pressed="false">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 8 6-8 6zm10 0 8 6-8 6z"/></svg>
+        <div class="hud-tools">
+          <button type="button" data-a="plan" title="Plan des diapositives et annexes (O)" aria-label="Plan des diapositives et annexes (O)">
+            <i class="fa-solid fa-layer-group text-xs text-[#FF6600]" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-a="notes" title="Notes de présentation (N)" aria-label="Notes de présentation (N)" aria-expanded="false" aria-controls="notes-pop">
+            <i class="fa-solid fa-note-sticky text-xs text-[#38BDF8]" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-a="express" title="Parcours express (E)" aria-label="Parcours express (E)" aria-pressed="false">
+            <i class="fa-solid fa-forward-fast text-xs text-[#FF6600]" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-a="glossaire" title="Glossaire des termes techniques (G)" aria-label="Glossaire des termes techniques (G)">
+            <i class="fa-solid fa-book-open text-xs text-[#38BDF8]" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-a="faq" title="Questions fréquentes (Q)" aria-label="Questions fréquentes (Q)">
+            <i class="fa-solid fa-comments text-xs text-[#38BDF8]" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-a="theme" title="Thème clair ou sombre (T)" aria-label="Thème clair ou sombre (T)" aria-pressed="false">
+            <i class="fa-solid fa-circle-half-stroke text-xs text-[#FF6600]" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-a="pres" title="Vue présentateur (P)" aria-label="Vue présentateur (P)">
+            <i class="fa-solid fa-chalkboard-user text-xs text-[#38BDF8]" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-a="full" title="Plein écran (F)" aria-label="Plein écran (F)" aria-pressed="false">
+            <i class="fa-solid fa-expand text-xs text-[#FF6600]" id="hud-fs-icon" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-a="aide" title="Aide et raccourcis (?)" aria-label="Aide et raccourcis (?)">
+            <i class="fa-solid fa-circle-question text-xs text-[#38BDF8]" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Boutons Précédent / Suivant -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="prevSlide()" id="btn-prev" class="tc-pill px-3 py-1 hover:border-[#FF6600] text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-40 whitespace-nowrap" style="color: var(--tc-text);">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> <span class="hidden md:inline">Précédent</span>
         </button>
-        <button type="button" data-a="glossaire" title="Glossaire des termes techniques (G)" aria-label="Glossaire des termes techniques (G)">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        </button>
-        <button type="button" data-a="faq" title="Questions fréquentes (Q)" aria-label="Questions fréquentes (Q)">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </button>
-        <button type="button" data-a="theme" title="Thème clair ou sombre (T)" aria-label="Thème clair ou sombre (T)" aria-pressed="false">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 7 7 0 010-18z"/></svg>
-        </button>
-        <button type="button" data-a="pres" title="Vue présentateur (P)" aria-label="Vue présentateur (P)">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8"/></svg>
-        </button>
-        <button type="button" data-a="full" title="Plein écran (F)" aria-label="Plein écran (F)" aria-pressed="false">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-        </button>
-        <button type="button" data-a="aide" title="Aide et raccourcis (?)" aria-label="Aide et raccourcis (?)">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.5M12 17h.01"/></svg>
+        <button type="button" onclick="nextSlide()" id="btn-next" class="px-3.5 py-1 rounded-xl bg-[#FF6600] hover:bg-[#FF8533] text-[#121316] text-xs font-extrabold transition-all flex items-center gap-1.5 border border-[#121316] whitespace-nowrap">
+          Suivant <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         </button>
       </div>
-    </nav>
-
-    <!-- Boutons Précédent / Suivant -->
-    <div class="flex items-center gap-2 shrink-0">
-      <button type="button" onclick="prevSlide()" id="btn-prev" class="tc-pill px-3 py-1 hover:border-[#FF6600] text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-40 whitespace-nowrap" style="color: var(--tc-text);">
-        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> <span class="hidden md:inline">Précédent</span>
-      </button>
-      <button type="button" onclick="nextSlide()" id="btn-next" class="px-3.5 py-1 rounded-xl bg-[#FF6600] hover:bg-[#FF8533] text-[#121316] text-xs font-extrabold transition-all flex items-center gap-1.5 border-2 border-[#121316] whitespace-nowrap" style="box-shadow: 3px 3px 0 var(--tc-shadow);">
-        Suivant <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-      </button>
     </div>
   </footer>
 
   <!-- ================= PANNEAUX & OVERLAYS ================= -->
   <div class="overlay" id="ov-aide" role="dialog" aria-modal="true" aria-labelledby="ov-aide-title">
     <div class="panel">
-      <h2 id="ov-aide-title">Raccourcis de la présentation <button type="button" class="x" onclick="closeOverlays()">Fermer</button></h2>
+      <h2 id="ov-aide-title">Raccourcis de la présentation <button type="button" class="x" onclick="closeOverlays()"><i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Fermer</button></h2>
       <div class="keys">
         <div><kbd>→</kbd><kbd>PgDn</kbd><kbd>Espace</kbd> Diapo suivante</div>
         <div><kbd>←</kbd><kbd>PgUp</kbd><kbd>Maj</kbd>+<kbd>Espace</kbd> Diapo précédente</div>
@@ -1152,20 +1461,20 @@
 
   <div class="overlay" id="ov-plan" role="dialog" aria-modal="true" aria-labelledby="ov-plan-title">
     <div class="panel">
-      <h2 id="ov-plan-title">Plan de la présentation &amp; annexes <button type="button" class="x" onclick="closeOverlays()">Fermer</button></h2>
+      <h2 id="ov-plan-title">Plan de la présentation &amp; annexes <button type="button" class="x" onclick="closeOverlays()"><i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Fermer</button></h2>
       <div id="plan-main-view" class="space-y-4">
         <div class="thumbs" id="plan-thumbs"></div>
         <div class="pt-3 border-t" style="border-color: var(--tc-border-subtle);">
           <div class="text-xs font-bold mb-2" style="color: var(--tc-muted);">Annexes à la demande (optionnel) :</div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" class="annex-btn tc-pill px-3 py-1.5 hover:border-[#FF6600] text-xs font-bold" data-annex="annex-a" style="color: var(--tc-heading);">Annexe A : {{ANNEX_A_TITLE}}</button>
-            <button type="button" class="annex-btn tc-pill px-3 py-1.5 hover:border-[#FF6600] text-xs font-bold" data-annex="annex-b" style="color: var(--tc-heading);">Annexe B : {{ANNEX_B_TITLE}}</button>
+            <button type="button" class="annex-btn tc-pill px-3 py-1.5 hover:border-[#FF6600] text-xs font-bold inline-flex items-center gap-1.5" data-annex="annex-a" style="color: var(--tc-heading);"><i class="fa-solid fa-paperclip text-[#FF6600]" aria-hidden="true"></i>Annexe A : {{ANNEX_A_TITLE}}</button>
+            <button type="button" class="annex-btn tc-pill px-3 py-1.5 hover:border-[#FF6600] text-xs font-bold inline-flex items-center gap-1.5" data-annex="annex-b" style="color: var(--tc-heading);"><i class="fa-solid fa-paperclip text-[#FF6600]" aria-hidden="true"></i>Annexe B : {{ANNEX_B_TITLE}}</button>
           </div>
         </div>
       </div>
       <div id="plan-annex-view" class="hidden space-y-3">
         <div class="flex items-center justify-between">
-          <button type="button" onclick="closePlanAnnex()" class="tc-pill px-3 py-1 hover:border-[#FF6600] text-xs font-bold" style="color: var(--tc-heading);">← Retour au plan (Échap)</button>
+          <button type="button" onclick="closePlanAnnex()" class="tc-pill px-3 py-1 hover:border-[#FF6600] text-xs font-bold inline-flex items-center gap-1.5" style="color: var(--tc-heading);"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Retour au plan (Échap)</button>
           <span id="plan-annex-badge" class="font-mono text-xs text-[#FF6600]"></span>
         </div>
         <div id="plan-annex-body" class="text-xs space-y-2" style="color: var(--tc-text);"></div>
@@ -1175,7 +1484,7 @@
 
   <div class="overlay" id="ov-glossaire" role="dialog" aria-modal="true" aria-labelledby="ov-glossaire-title">
     <div class="panel">
-      <h2 id="ov-glossaire-title">Glossaire technique <button type="button" class="x" onclick="closeOverlays()">Fermer</button></h2>
+      <h2 id="ov-glossaire-title">Glossaire technique <button type="button" class="x" onclick="closeOverlays()"><i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Fermer</button></h2>
       <input type="search" id="glossaire-search" placeholder="Chercher un mot…" aria-label="Chercher dans le glossaire" />
       <div class="ov-list" id="glossaire-list">
         <!-- Ajouter / adapter les termes du glossaire -->
@@ -1190,7 +1499,7 @@
 
   <div class="overlay" id="ov-faq" role="dialog" aria-modal="true" aria-labelledby="ov-faq-title">
     <div class="panel">
-      <h2 id="ov-faq-title">Questions fréquentes <button type="button" class="x" onclick="closeOverlays()">Fermer</button></h2>
+      <h2 id="ov-faq-title">Questions fréquentes <button type="button" class="x" onclick="closeOverlays()"><i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Fermer</button></h2>
       <input type="search" id="faq-search" placeholder="Chercher…" aria-label="Chercher dans la FAQ" />
       <div class="ov-list" id="faq-list">
         <!-- Ajouter / adapter les questions fréquentes -->
@@ -1208,8 +1517,8 @@
       <h2 id="ov-pres-title">
         <span>Vue présentateur</span>
         <span class="flex items-center gap-2">
-          <button type="button" class="x" onclick="openPresenterWindow(true)">Fenêtre séparée ↗</button>
-          <button type="button" class="x" onclick="closeOverlays()">Fermer</button>
+          <button type="button" class="x inline-flex items-center gap-1.5" onclick="openPresenterWindow(true)"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>Fenêtre séparée</button>
+          <button type="button" class="x inline-flex items-center gap-1" onclick="closeOverlays()"><i class="fa-solid fa-xmark" aria-hidden="true"></i>Fermer</button>
         </span>
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
@@ -1219,8 +1528,8 @@
             <div class="flex items-center justify-between mt-1">
               <span id="pres-timer" class="font-mono text-2xl font-black text-[#FF6600]">00:00</span>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="toggleTimer()" class="tc-pill px-2.5 py-1 text-xs font-bold" style="color: var(--tc-heading);">Démarrer / Pause</button>
-                <button type="button" onclick="resetTimer()" class="tc-pill px-2.5 py-1 text-xs" style="color: var(--tc-muted);">Zéro</button>
+                <button type="button" onclick="toggleTimer()" class="tc-pill px-2.5 py-1 text-xs font-bold inline-flex items-center gap-1.5" style="color: var(--tc-heading);"><i class="fa-solid fa-play text-[#FF6600]" aria-hidden="true"></i>Démarrer / Pause</button>
+                <button type="button" onclick="resetTimer()" class="tc-pill px-2.5 py-1 text-xs inline-flex items-center gap-1" style="color: var(--tc-muted);"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>Zéro</button>
               </div>
             </div>
           </div>
@@ -1228,8 +1537,8 @@
             <div class="text-[10px] font-mono uppercase" style="color: var(--tc-muted);">Aperçu diapo suivante</div>
             <div id="pres-next-preview" class="text-xs font-bold mt-1" style="color: var(--tc-heading);"></div>
             <div class="flex items-center gap-2 mt-2">
-              <button type="button" onclick="prevSlide()" class="tc-pill px-2.5 py-1 text-xs font-bold" style="color: var(--tc-heading);">◀ Précédente</button>
-              <button type="button" onclick="nextSlide()" class="px-2.5 py-1 rounded-lg bg-[#FF6600] text-xs font-extrabold text-[#121316]">Suivante ▶</button>
+              <button type="button" onclick="prevSlide()" class="tc-pill px-2.5 py-1 text-xs font-bold inline-flex items-center gap-1.5" style="color: var(--tc-heading);"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i>Précédente</button>
+              <button type="button" onclick="nextSlide()" class="px-2.5 py-1 rounded-xl bg-[#FF6600] text-xs font-extrabold text-[#121316] inline-flex items-center gap-1.5">Suivante<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
             </div>
           </div>
         </div>
@@ -1298,7 +1607,7 @@
       theme: store.get('theme', 'dark'),
       express: store.get('express', '0') === '1',
       focusVisual: false,
-      laser: false,
+      laser: true,
       notesOpen: false,
       blackout: false,
       activeOverlay: null,
@@ -1722,15 +2031,25 @@
       showToast(STATE.focusVisual ? 'Mode Focus Visuel activé' : 'Mode Split-Screen restauré');
     }
 
-    function toggleLaser() {
-      STATE.laser = !STATE.laser;
+    function syncLaserUI() {
       const dot = document.getElementById('laser-dot');
       const btn = document.getElementById('laser-btn');
-      if (dot) dot.style.display = STATE.laser ? 'block' : 'none';
+      if (dot) {
+        dot.style.display = STATE.laser ? 'block' : 'none';
+        if (STATE.laser && !dot.style.left) {
+          dot.style.left = '-9999px';
+          dot.style.top = '-9999px';
+        }
+      }
       if (btn) {
         btn.style.borderColor = STATE.laser ? '#FF6600' : '';
         btn.style.color = STATE.laser ? '#FF6600' : 'var(--tc-text)';
       }
+    }
+
+    function toggleLaser() {
+      STATE.laser = !STATE.laser;
+      syncLaserUI();
       showToast(STATE.laser ? 'Pointeur laser activé' : 'Pointeur laser désactivé');
     }
 
@@ -1738,11 +2057,16 @@
       if (!STATE.laser) return;
       const dot = document.getElementById('laser-dot');
       if (!dot) return;
+      dot.style.display = 'block';
       dot.style.left = `${e.clientX}px`;
       dot.style.top = `${e.clientY}px`;
       const hitPrecise = e.target && e.target.closest('button, a, input, dfn, .slide-nav-btn');
       dot.classList.toggle('precise', Boolean(hitPrecise));
       dot.classList.toggle('big', !hitPrecise);
+    });
+    document.addEventListener('mouseleave', () => {
+      const dot = document.getElementById('laser-dot');
+      if (dot) dot.style.display = 'none';
     });
 
     function syncTimerDisplays() {
@@ -1801,7 +2125,9 @@
     document.addEventListener('fullscreenchange', () => {
       const isFs = Boolean(document.fullscreenElement);
       const icon = document.getElementById('fs-icon');
+      const hudIcon = document.getElementById('hud-fs-icon');
       if (icon) icon.className = isFs ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+      if (hudIcon) hudIcon.className = `fa-solid ${isFs ? 'fa-compress' : 'fa-expand'} text-xs text-[#FF6600]`;
       updateHud();
     });
 
@@ -1975,12 +2301,12 @@
         '<div class="pv-top">' +
           '<span class="pv-badge">VUE PRÉSENTATEUR</span>' +
           '<span class="timer">00:00</span>' +
-          '<button type="button" data-a="pause">Pause</button>' +
-          '<button type="button" data-a="zero">Remettre à zéro</button>' +
+          '<button type="button" data-a="pause"><i class="fa-solid fa-pause" aria-hidden="true"></i> Pause</button>' +
+          '<button type="button" data-a="zero"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Remettre à zéro</button>' +
           '<span class="pos"></span>' +
           '<span class="clock"></span>' +
-          '<button type="button" data-a="prev">◀ Précédente</button>' +
-          '<button type="button" data-a="next" class="pv-primary">Suivante ▶</button>' +
+          '<button type="button" data-a="prev"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Précédente</button>' +
+          '<button type="button" data-a="next" class="pv-primary">Suivante <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>' +
         '</div>' +
         '<div class="pv-left">' +
           '<div class="pv-label">Diapo en cours</div>' +
@@ -2011,8 +2337,8 @@
         if (!btn) return;
         const a = btn.dataset.a;
         if (a === 'pause') {
-          if (paused) { start += Date.now() - pausedAt; paused = false; btn.textContent = 'Pause'; }
-          else { paused = true; pausedAt = Date.now(); btn.textContent = 'Reprendre'; }
+          if (paused) { start += Date.now() - pausedAt; paused = false; btn.innerHTML = '<i class="fa-solid fa-pause" aria-hidden="true"></i> Pause'; }
+          else { paused = true; pausedAt = Date.now(); btn.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i> Reprendre'; }
         } else if (a === 'zero') {
           start = Date.now(); pausedAt = start;
         } else if (a === 'prev') sendNav(-1);
@@ -2256,7 +2582,7 @@
         else if (k === 'r') replayAnimations();
       });
 
-      // Quadrillage animé réactif Tech Canvas (respecte prefers-reduced-motion & visibilitychange)
+      // Quadrillage animé Tech Canvas (respecte prefers-reduced-motion & visibilitychange)
       (function initTechCanvas() {
         const canvas = document.getElementById('tech-bg-canvas');
         if (!canvas) return;
@@ -2264,7 +2590,6 @@
         let width = 0, height = 0;
         let rafId = null;
         const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-        const mouse = { x: -9999, y: -9999, active: false };
         const gridStep = 48;
         const particles = Array.from({ length: 24 }, (_, i) => ({
           x: Math.random() * window.innerWidth,
@@ -2286,26 +2611,11 @@
         }
 
         window.addEventListener('resize', resize, { passive: true });
-        window.addEventListener('mousemove', (e) => {
-          mouse.x = e.clientX;
-          mouse.y = e.clientY;
-          mouse.active = true;
-        }, { passive: true });
-        window.addEventListener('mouseleave', () => { mouse.active = false; });
 
         function warpPoint(x, y, t) {
           if (reducedMotion) return { x, y };
           const wx = Math.sin(y * 0.01 + t * 0.9) * 3;
           const wy = Math.cos(x * 0.01 + t * 0.75) * 3;
-          if (!mouse.active) return { x: x + wx, y: y + wy };
-          const dx = x - mouse.x;
-          const dy = y - mouse.y;
-          const dist = Math.hypot(dx, dy);
-          const radius = 170;
-          if (dist > 0 && dist < radius) {
-            const force = Math.pow(1 - dist / radius, 2) * 26;
-            return { x: x + wx + (dx / dist) * force, y: y + wy + (dy / dist) * force };
-          }
           return { x: x + wx, y: y + wy };
         }
 
@@ -2387,6 +2697,7 @@
 
       applyTheme(STATE.theme, true);
       applyExpress(STATE.express, true);
+      syncLaserUI();
       const startIdx = byId[location.hash.slice(1)];
       goToSlide(startIdx !== undefined ? startIdx : 0, { noHash: startIdx === undefined });
       syncTimerDisplays();
